@@ -1,7 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useState } from "react";
 import {
   accommodation,
   budgetGrandTotal,
@@ -10,27 +8,17 @@ import {
   flights,
   importantNotes,
   itinerary,
-  mapStops,
   trainGuide,
   transportationSummary,
   travelers,
   tripMeta,
-  type LocatedActivity,
 } from "@/lib/itinerary";
 import TransitCardGuide from "./TransitCardGuide";
 import PackingChecklist from "./PackingChecklist";
-import DayPhotos, { PhotoCredits } from "./DayPhotos";
+import { PhotoCredits } from "./DayPhotos";
+import DayView from "./DayView";
 import TaxRefundGuide from "./TaxRefundGuide";
 import LuggageGuide from "./LuggageGuide";
-
-const TripMap = dynamic(() => import("./TripMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center text-sm text-slate-500">
-      กำลังโหลดแผนที่...
-    </div>
-  ),
-});
 
 function InfoCard({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
@@ -63,8 +51,6 @@ function reservationBadgeClass(reservation: string) {
 }
 
 export default function TripPlanner() {
-  const [activeDay, setActiveDay] = useState<number | "all">(1);
-  const selectedDay = itinerary.find((d) => d.day === activeDay);
   const inbound = flights.find((f) => f.direction === "inbound");
   const outbound = flights.find((f) => f.direction === "outbound");
 
@@ -156,144 +142,7 @@ export default function TripPlanner() {
         </SectionCard>
       </div>
 
-      <div className="mx-auto mt-10 max-w-5xl px-4">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          <h2 className="mr-2 text-lg font-bold text-slate-900">แผนการเดินทางรายวัน</h2>
-          <button
-            onClick={() => setActiveDay("all")}
-            className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
-              activeDay === "all"
-                ? "bg-sky-700 text-white"
-                : "bg-sky-50 text-slate-700 hover:bg-sky-100"
-            }`}
-          >
-            ทุกวัน
-          </button>
-          {itinerary.map((d) => (
-            <button
-              key={d.day}
-              onClick={() => setActiveDay(d.day)}
-              className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
-                activeDay === d.day
-                  ? "text-white"
-                  : "bg-sky-50 text-slate-700 hover:bg-sky-100"
-              }`}
-              style={activeDay === d.day ? { backgroundColor: d.color } : undefined}
-            >
-              วันที่ {d.day}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-col overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm shadow-sky-100 md:h-[560px] md:flex-row">
-          <div className="order-2 max-h-96 w-full overflow-y-auto bg-white p-4 md:order-1 md:max-h-none md:w-96">
-            {(selectedDay ? [selectedDay] : itinerary).map((day) => (
-              <div key={day.day} className="mb-6 last:mb-0">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: day.color }} />
-                  <h3 className="text-sm font-bold text-slate-900">
-                    วันที่ {day.day} · {day.date} ({day.weekday}) — {day.title}
-                  </h3>
-                </div>
-
-                <DayPhotos day={day} />
-
-                <div className="mb-3 space-y-1.5">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">การเดินทางวันนี้</div>
-                  {day.transportLegs.map((leg, i) => (
-                    <div
-                      key={i}
-                      className="rounded-lg border border-sky-100 bg-white p-2.5 text-xs"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="font-semibold text-slate-800">🚆 {leg.mode}</span>
-                        <span
-                          className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-medium ${reservationBadgeClass(
-                            leg.reservation,
-                          )}`}
-                        >
-                          {leg.reservation}
-                        </span>
-                      </div>
-                      <div className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-1 text-slate-500">
-                        <span>🎫 {leg.ticket}</span>
-                        <span>💴 {leg.price}</span>
-                        <span className="col-span-2">🕐 {leg.time}</span>
-                      </div>
-                      {leg.note && <div className="mt-1.5 text-[11px] text-slate-400">{leg.note}</div>}
-                    </div>
-                  ))}
-                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 rounded-lg bg-sky-50/70 p-2 text-xs text-slate-500">
-                    <span>ค่าเดินทาง: {day.budget.transport}</span>
-                    <span>ค่าเข้าชม: {day.budget.entrance}</span>
-                    <span>ค่าอาหาร: {day.budget.meals}</span>
-                    <span className="font-semibold text-slate-700">รวม: {day.budget.total}</span>
-                  </div>
-                </div>
-
-                <ol className="ml-1 space-y-3 border-l-2 border-sky-100 pl-4">
-                  {day.activities.map((a, i) => {
-                    const stopNo = mapStops(day).indexOf(a as LocatedActivity) + 1;
-                    return (
-                    <li key={i} className="text-sm">
-                      <div className="text-xs font-semibold text-slate-400">{a.time}</div>
-                      <div className="flex items-baseline gap-1.5">
-                        {stopNo > 0 && (
-                          <span
-                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center self-center rounded-full text-[10px] font-bold text-white"
-                            style={{ backgroundColor: day.color }}
-                          >
-                            {stopNo}
-                          </span>
-                        )}
-                        <span className="font-medium text-slate-800">{a.title}</span>
-                        {a.lat != null && a.lng != null && (
-                          <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lng}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="shrink-0 text-[11px] font-medium text-sky-700 hover:underline"
-                          >
-                            เปิดใน Maps ↗
-                          </a>
-                        )}
-                      </div>
-                      {a.transportation && (
-                        <div className="text-xs text-slate-500">
-                          🚉 {a.transportation}
-                          {a.duration ? ` · ${a.duration}` : ""}
-                        </div>
-                      )}
-                      {a.note && (
-                        <div className="mt-1 rounded-md bg-orange-50 px-2 py-1 text-xs text-orange-800">
-                          {a.mapsQuery ? "🍜" : "💡"} {a.note}
-                          {a.mapsQuery && (
-                            <>
-                              {" "}
-                              <a
-                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.mapsQuery)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-medium text-sky-700 hover:underline"
-                              >
-                                หาร้านแถวนี้ ↗
-                              </a>
-                            </>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            ))}
-          </div>
-          <div className="order-1 h-72 flex-1 md:order-2 md:h-auto">
-            <TripMap days={itinerary} activeDay={activeDay} />
-          </div>
-        </div>
-      </div>
+      <DayView />
 
       <div className="mx-auto mt-8 max-w-5xl px-4">
         <h2 className="mb-1 text-lg font-bold text-slate-900">🎫 บัตรและตั๋วที่ต้องใช้ในทริปนี้</h2>
