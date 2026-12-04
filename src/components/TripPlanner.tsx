@@ -66,18 +66,6 @@ export default function TripPlanner() {
         <InfoCard icon="🏨" label="ที่พัก" value={accommodation.name} />
       </div>
 
-      <div className="mx-auto mt-8 max-w-5xl px-4">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
-          <h3 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-amber-800">
-            🧭 ความเป็นไปได้ของทริป: {feasibilityAssessment.verdict}
-          </h3>
-          <ul className="space-y-1.5 text-sm text-slate-700">
-            {feasibilityAssessment.points.map((point, i) => (
-              <li key={i}>• {point}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
 
       <div className="mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-4 px-4 lg:grid-cols-3">
         <SectionCard title="รายละเอียดเที่ยวบิน" icon="✈️">
@@ -265,6 +253,19 @@ export default function TripPlanner() {
             ))}
           </ul>
         </SectionCard>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-4 pb-4">
+        <details className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-sm">
+          <summary className="cursor-pointer select-none font-semibold text-amber-800">
+            🧭 หมายเหตุการวางแผน: {feasibilityAssessment.verdict}
+          </summary>
+          <ul className="mt-2 space-y-1.5 text-slate-700">
+            {feasibilityAssessment.points.map((point, i) => (
+              <li key={i}>• {point}</li>
+            ))}
+          </ul>
+        </details>
       </div>
 
       <div className="mx-auto max-w-5xl px-4 pb-8">
