@@ -56,15 +56,15 @@ export const daysEn: { day: number; date: string; title: string; color: string; 
   {
     day: 2,
     date: "Sun, 6 Dec",
-    title: "West Tokyo",
+    title: "Shinjuku, Shibuya & Akihabara",
     color: "#2563eb",
     items: [
       ["09:00", "Meiji Jingu Shrine"],
       ["10:40", "Shinjuku Gyoen National Garden"],
       ["12:15", "Lunch in Shinjuku"],
       ["14:00", "Shibuya Crossing"],
-      ["15:30", "Nakameguro (riverside, shops & cafés)"],
-      ["18:30", "Dinner"],
+      ["15:30", "Akihabara (electronics & anime)"],
+      ["18:30", "Dinner near Akihabara / Ueno"],
     ],
   },
   {
@@ -91,7 +91,7 @@ export const daysEn: { day: number; date: string; title: string; color: string; 
     items: [
       ["10:00", "Tokyo Skytree (observation deck)"],
       ["12:15", "Lunch"],
-      ["13:15", "Akihabara (electronics & anime)"],
+      ["13:15", "Free time (Tokyo Solamachi / Asakusa)"],
       ["15:45", "Gundam Base Tokyo (DiverCity)"],
       ["17:15", "DiverCity Tokyo Plaza (shopping)"],
       ["19:15", "Dinner near Ueno"],

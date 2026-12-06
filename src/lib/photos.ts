@@ -61,13 +61,6 @@ export const placePhotos: Record<string, PlacePhoto> = {
     license: "CC BY 4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg",
   },
-  nakameguro: {
-    label: "นากาเมกุโระ",
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Walk_along_Meguro_river_near_Nakameguro_6.jpg/500px-Walk_along_Meguro_river_near_Nakameguro_6.jpg",
-    credit: "Syced",
-    license: "CC0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Walk_along_Meguro_river_near_Nakameguro_6.jpg",
-  },
   gokurakuji: {
     label: "วัดโงคุราคุจิ",
     src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Gokuraku-Temple_01.jpg/500px-Gokuraku-Temple_01.jpg",
