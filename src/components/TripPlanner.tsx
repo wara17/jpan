@@ -5,12 +5,10 @@ import {
   budgetGrandTotal,
   emergencyContacts,
   feasibilityAssessment,
-  flights,
   importantNotes,
   itinerary,
   trainGuide,
   transportationSummary,
-  travelers,
   tripMeta,
 } from "@/lib/itinerary";
 import TransitCardGuide from "./TransitCardGuide";
@@ -52,8 +50,6 @@ function reservationBadgeClass(reservation: string) {
 }
 
 export default function TripPlanner() {
-  const inbound = flights.find((f) => f.direction === "inbound");
-  const outbound = flights.find((f) => f.direction === "outbound");
 
   return (
     <div className="min-h-dvh w-full bg-gradient-to-b from-sky-50 via-white to-sky-50">
@@ -67,28 +63,7 @@ export default function TripPlanner() {
       </div>
 
 
-      <div className="mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-4 px-4 lg:grid-cols-3">
-        <SectionCard title="รายละเอียดเที่ยวบิน" icon="✈️">
-          <div className="space-y-3 text-sm">
-            {[inbound, outbound].map(
-              (f) =>
-                f && (
-                  <div key={f.direction}>
-                    <div className="font-semibold text-slate-800">
-                      {f.direction === "inbound" ? "ขาไป" : "ขากลับ"} · {f.airline} {f.flightNo}
-                    </div>
-                    <div className="text-slate-500">{f.route}</div>
-                    <div className="text-slate-500">
-                      {f.date} · {f.depart} → {f.arrive} ({f.duration})
-                    </div>
-                    {f.terminal && <div className="text-xs text-slate-500">🛫 {f.terminal}</div>}
-                    {f.baggage && <div className="mt-0.5 text-xs font-medium text-sky-700">🧳 {f.baggage}</div>}
-                  </div>
-                ),
-            )}
-          </div>
-        </SectionCard>
-
+      <div className="mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-4 px-4 md:grid-cols-2">
         <SectionCard title="ที่พัก" icon="🛏️">
           <div className="text-sm">
             <div className="font-semibold text-slate-800">
@@ -104,20 +79,14 @@ export default function TripPlanner() {
           </div>
         </SectionCard>
 
-        <SectionCard title="ผู้เดินทาง" icon="👤">
-          <ul className="space-y-1.5 text-sm">
-            {travelers.map((t, i) => (
-              <li key={i} className="flex gap-2">
-                <span className="text-slate-400">{i + 1}.</span>
-                <span className="font-medium text-slate-800">{t.name}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 border-t border-sky-50 pt-3 text-xs">
-            <div className="mb-1 font-semibold text-red-600">เบอร์ติดต่อฉุกเฉิน</div>
+        <SectionCard title="เบอร์ติดต่อฉุกเฉิน" icon="📞">
+          <div className="space-y-1.5 text-sm">
             {emergencyContacts.map((c, i) => (
-              <div key={i} className="text-slate-500">
-                {c.label}: <span className="text-slate-700">{c.value}</span>
+              <div key={i} className="flex justify-between gap-3 border-b border-sky-50 pb-1.5 last:border-0">
+                <span className="text-slate-500">{c.label}</span>
+                <a href={`tel:${c.value.split(" ")[0]}`} className="shrink-0 font-semibold text-slate-800 hover:text-sky-700">
+                  {c.value}
+                </a>
               </div>
             ))}
           </div>
