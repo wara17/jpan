@@ -1,33 +1,13 @@
 // English itinerary for showing to immigration / hotel staff.
 // Mirrors the Thai data in itinerary.ts — keep both in sync when the plan changes.
-import { accommodation, travelers } from "./itinerary";
+import { accommodation } from "./itinerary";
 
 export const tripEn = {
   title: "Travel Itinerary — Tokyo & Kamakura, Japan",
   purpose: "Tourism",
   dates: "5–9 December 2026",
   length: "5 days / 4 nights",
-  travelers: travelers.map((t) => t.name),
 };
-
-export const flightsEn = [
-  {
-    label: "Arrival in Japan",
-    flight: "ZIPAIR ZG52",
-    route: "Bangkok (BKK) → Tokyo Narita (NRT)",
-    depart: "Fri, 4 Dec 2026, 23:45 (Thailand time)",
-    arrive: "Sat, 5 Dec 2026, 07:30 (Japan time)",
-    terminal: "Narita Terminal 1, North Wing",
-  },
-  {
-    label: "Departure from Japan",
-    flight: "ZIPAIR ZG51",
-    route: "Tokyo Narita (NRT) → Bangkok (BKK)",
-    depart: "Wed, 9 Dec 2026, 17:00 (Japan time)",
-    arrive: "Wed, 9 Dec 2026, 22:15 (Thailand time)",
-    terminal: "Narita Terminal 1, North Wing",
-  },
-];
 
 export const hotelEn = {
   name: accommodation.name,

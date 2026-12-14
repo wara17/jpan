@@ -1,4 +1,4 @@
-import { contactsEn, daysEn, flightsEn, hotelEn, tripEn } from "@/lib/itinerary-en";
+import { contactsEn, daysEn, hotelEn, tripEn } from "@/lib/itinerary-en";
 import LangSwitch from "./LangSwitch";
 
 function Card({ title, jp, children }: { title: string; jp: string; children: React.ReactNode }) {
@@ -49,16 +49,6 @@ export default function EnglishItinerary() {
           </dl>
         </Card>
 
-        <Card title="Travelers" jp="旅行者">
-          <ol className="space-y-1 text-sm font-medium text-slate-800">
-            {tripEn.travelers.map((name, i) => (
-              <li key={name}>
-                {i + 1}. {name}
-              </li>
-            ))}
-          </ol>
-          <p className="mt-2 text-xs text-slate-500">Nationality: Thai · Travelling together as a group of {tripEn.travelers.length}</p>
-        </Card>
 
         <Card title="Accommodation" jp="宿泊先">
           <dl>
@@ -69,20 +59,6 @@ export default function EnglishItinerary() {
           </dl>
         </Card>
 
-        <Card title="Flights" jp="航空便">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {flightsEn.map((f) => (
-              <div key={f.flight} className="rounded-xl bg-sky-50/70 p-3 print:bg-white print:ring-1 print:ring-slate-200">
-                <p className="text-xs font-bold uppercase text-sky-700">{f.label}</p>
-                <p className="mt-1 text-sm font-bold text-slate-800">{f.flight}</p>
-                <p className="text-sm text-slate-700">{f.route}</p>
-                <p className="mt-1 text-xs text-slate-500">Depart: {f.depart}</p>
-                <p className="text-xs text-slate-500">Arrive: {f.arrive}</p>
-                <p className="text-xs text-slate-500">{f.terminal}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
 
         <Card title="Day-by-Day Plan" jp="旅程">
           <div className="space-y-4">
@@ -113,7 +89,7 @@ export default function EnglishItinerary() {
         </Card>
 
         <p className="text-center text-xs italic text-slate-500">
-          This is a personal tourism itinerary. Flight tickets and hotel confirmation can be presented separately on request.
+          This is a personal tourism itinerary.
         </p>
       </main>
     </div>
